@@ -1,3 +1,5 @@
+import java.io.File;
+import java.io.FileNotFoundException;
 import java.util.*;
 
 public class Main {
@@ -136,8 +138,8 @@ public class Main {
         return new double[] {minArea, maxArea};
     }
 
-    public static void main(String[] args) {
-        Scanner input = new Scanner(System.in);
+    public static void main(String[] args) throws FileNotFoundException {
+        Scanner input = new Scanner(new File("gift.txt.txt"));
 
         int giftNum = 1;
 
