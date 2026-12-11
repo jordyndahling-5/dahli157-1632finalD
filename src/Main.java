@@ -2,10 +2,10 @@ import java.util.*;
 
 public class Main {
 
-    public final double HALF_PI = Math.PI / 2.0;
-    public ArrayList<Point> points;
+    public static final double HALF_PI = Math.PI / 2.0;
+    public static ArrayList<Point> points;
 
-    public double getArea(double angle) {
+    public static double getArea(double angle) {
         double cos = Math.cos(angle);
         double sin = Math.sin(angle);
         double minP = Double.MAX_VALUE;
@@ -27,7 +27,7 @@ public class Main {
         return width * height;
     }
 
-    public double normalizeAngle(double angle) {
+    public static double normalizeAngle(double angle) {
         angle %= HALF_PI;
         if (angle < 0) {
             angle += HALF_PI;
@@ -35,7 +35,7 @@ public class Main {
         return angle;
     }
 
-    public double[] findAreas() {
+    public static double[] findAreas() {
         ArrayList<Double> angles = new ArrayList<>();
         angles.add(0.0);
         angles.add(HALF_PI);
@@ -139,6 +139,30 @@ public class Main {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
 
+        int giftNum = 1;
+
+        while (true) {
+            int n = input.nextInt();
+            if (n == 0) {
+                break;
+            }
+            points = new ArrayList<>();
+
+            for (int i = 0; i < n; i++) {
+                double x = input.nextDouble();
+                double y = input.nextDouble();
+
+                points.add(new Point(x,y));
+            }
+            double[] areas = findAreas();
+
+            System.out.println("Gift " + giftNum);
+            System.out.printf(Locale.US, "Minimum area = %.3f%n", areas[0]);
+            System.out.printf(Locale.US, "Maximum area = %.3f%n", areas[1]);
+            System.out.println();
+            giftNum++;
+        }
+        input.close();
     }
 
 }
